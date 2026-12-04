@@ -26,6 +26,17 @@ func (g *Grass) Icon() byte {
 	}
 }
 
+func (g *Grass) Eat() float64 {
+	if g.Alive == false {
+		return 0.0
+	} else {
+		wc := g.WaterContent
+		g.Alive = false
+		g.WaterContent = 0.0
+		return wc
+	}
+}
+
 func (g *Grass) Color() string {
 	switch {
 	case g.WaterContent < 15:

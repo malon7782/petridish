@@ -75,16 +75,12 @@ func (s *Sheep) SeekFood(w *World, y, x int) (int, int) {
 }
 
 // ++
-// NEEDSWORK: this violets architecture principle. it will be addressed in a
-// following commit.
 
 func (s *Sheep) EatGrass(w *World) {
-	s.HP += w.GrassMap[s.Y][s.X].WaterContent
+	s.HP += w.GrassMap[s.Y][s.X].Eat()
 	if s.HP > 100.0 {
 		s.HP = 100.0
 	}
-	w.GrassMap[s.Y][s.X].Alive = false
-	w.GrassMap[s.Y][s.X].WaterContent = 0.0
 }
 
 // function registry
@@ -109,9 +105,8 @@ func (s *Sheep) Simulate(w *World) {
 	} else {
 		s.Y, s.X = SheepMovements["roam"](s, w, s.Y, s.X)
 	}
-	if w.GrassMap[s.Y][s.X].Alive {
-		SheepBehaviors["eatgrass"](s, w)
-	}
+	SheepBehaviors["eatgrass"](s, w)
+
 	// Hunger?
 	s.HP -= 2.0
 
